@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@source "../views";
+@source "../js";
+
+@plugin "daisyui" {
+    themes: false;
+    logs: false;
+}
+
+/*
+ * Tema daisyUI "kotagede": biru nila + hitam keabuan, sudut kecil.
+ * Ubah warna di sini untuk mengganti identitas visual seluruh situs.
+ */
+@plugin "daisyui/theme" {
+    name: "kotagede";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f4f5f7;
+    --color-base-300: #dde0e5;
+    --color-base-content: #16181d;
+
+    --color-primary: #26345a;
+    --color-primary-content: #ffffff;
+    --color-secondary: #16181d;
+    --color-secondary-content: #ffffff;
+    --color-accent: #0f7a40; /* hijau WhatsApp, dipakai untuk semua tombol chat */
+    --color-accent-content: #ffffff;
+    --color-neutral: #16181d;
+    --color-neutral-content: #d5d9e0;
+
+    --color-info: #26345a;
+    --color-info-content: #ffffff;
+    --color-success: #0f7a40;
+    --color-success-content: #ffffff;
+    --color-warning: #8a5a00;
+    --color-warning-content: #ffffff;
+    --color-error: #b3261e;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 0.25rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.25rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.275rem; /* tinggi tombol dan input 44px */
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme {
+    --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Bodoni Moda", ui-serif, Georgia, serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* Isi halaman statis dan artikel yang ditulis di editor admin */
+    .prose-ks {
+        max-width: 48rem;
+        font-size: 1.0625rem;
+        line-height: 1.75;
+        color: color-mix(in oklab, var(--color-base-content) 85%, white);
+    }
+    .prose-ks > * + * {
+        margin-top: 1.1em;
+    }
+    .prose-ks h2,
+    .prose-ks h3 {
+        font-family: var(--font-display);
+        color: var(--color-base-content);
+        line-height: 1.25;
+        margin-top: 1.8em;
+    }
+    .prose-ks h2 {
+        font-size: 1.75rem;
+    }
+    .prose-ks h3 {
+        font-size: 1.375rem;
+    }
+    .prose-ks a {
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
+    .prose-ks ul {
+        list-style: disc;
+        padding-left: 1.4em;
+    }
+    .prose-ks ol {
+        list-style: decimal;
+        padding-left: 1.4em;
+    }
+    .prose-ks li + li {
+        margin-top: 0.4em;
+    }
+    .prose-ks img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-box);
+    }
+    .prose-ks blockquote {
+        border-left: 3px solid var(--color-base-300);
+        padding-left: 1rem;
+        font-style: italic;
+    }
+    .prose-ks table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .prose-ks th,
+    .prose-ks td {
+        border-bottom: 1px solid var(--color-base-300);
+        padding: 0.6rem 0.75rem 0.6rem 0;
+        text-align: left;
+        vertical-align: top;
+    }
+    .prose-ks th {
+        font-weight: 600;
+        color: var(--color-base-content);
+    }
+}
+
+/* Hover seragam untuk kartu. Sengaja di luar @layer agar menang atas utilitas border-* bawaan.
+   .ks-card      : kartu yang bisa diklik (naik sedikit, garis tepi dan bayangan menguat)
+   .ks-card-soft : kartu informasi biasa (tanpa naik, hanya garis tepi dan bayangan) */
+.ks-card,
+.ks-card-soft {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+@media (hover: hover) {
+    .ks-card:hover,
+    .ks-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--color-primary);
+        box-shadow: 0 16px 32px -16px rgb(22 24 29 / 0.3);
+    }
+    .ks-card-soft:hover {
+        border-color: var(--color-primary);
+        box-shadow: 0 10px 24px -14px rgb(22 24 29 / 0.25);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ks-card,
+    .ks-card-soft {
+        transition: none;
+    }
+    .ks-card:hover,
+    .ks-card:focus-within {
+        transform: none;
+    }
+}

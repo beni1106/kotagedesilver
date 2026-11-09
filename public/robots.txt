@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /livewire
+
+# Ganti dengan alamat domain yang sebenarnya jika berbeda.
+Sitemap: https://kotagedesilver.com/sitemap.xml
