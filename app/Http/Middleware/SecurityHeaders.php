@@ -66,6 +66,8 @@ class SecurityHeaders
             "default-src 'self'",
             "script-src 'self'",
             "style-src 'self'",
+            // Rata teks (text-align) dari editor Artikel/Halaman memakai atribut style; hanya itu yang lolos penyaring.
+            "style-src-attr 'unsafe-inline'",
             "font-src 'self'",
             "img-src 'self' data: https:",
             "connect-src 'self'",

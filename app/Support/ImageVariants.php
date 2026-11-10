@@ -52,6 +52,10 @@ final class ImageVariants
      */
     public static function render(string $binary, int $width, string $format, int $quality): ?string
     {
+        if (! self::looksLikeImage($binary)) {
+            return null;
+        }
+
         $info = @getimagesizefromstring($binary);
 
         if ($info === false || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > self::MAX_PIXELS) {
@@ -93,6 +97,15 @@ final class ImageVariants
         $out = ob_get_clean();
 
         return ($ok && is_string($out) && $out !== '') ? $out : null;
+    }
+
+    /** Tanda pengenal awal berkas JPEG, PNG, WebP, atau GIF. SVG, teks, dan berkas lain ditolak lebih awal. */
+    private static function looksLikeImage(string $binary): bool
+    {
+        return str_starts_with($binary, "\xFF\xD8\xFF")
+            || str_starts_with($binary, "\x89PNG")
+            || str_starts_with($binary, 'GIF8')
+            || (strlen($binary) > 12 && str_starts_with($binary, 'RIFF') && substr($binary, 8, 4) === 'WEBP');
     }
 
     /** Putar gambar sesuai tag orientasi EXIF (foto dari kamera HP), bila ekstensi exif tersedia. */

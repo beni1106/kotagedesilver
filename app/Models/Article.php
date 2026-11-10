@@ -6,12 +6,13 @@ use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasSlug;
 use App\Support\ImageVariants;
 use Illuminate\Support\Str;
 
 class Article extends Model
 {
-    use HasTranslations;
+    use HasSlug, HasTranslations;
 
     protected $fillable = ['title_id', 'title_en', 'slug', 'body_id', 'body_en', 'cover', 'is_published', 'published_at'];
 
@@ -23,19 +24,19 @@ class Article extends Model
         ];
     }
 
+    protected function slugSource(): string
+    {
+        return 'title_id';
+    }
+
+    protected function slugFallback(): string
+    {
+        return 'artikel';
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Article $article) {
-            if (blank($article->slug)) {
-                $base = Str::slug($article->title_id) ?: 'artikel';
-                $slug = $base;
-                $i = 2;
-                while (static::where('slug', $slug)->where('id', '!=', $article->id ?? 0)->exists()) {
-                    $slug = $base.'-'.$i++;
-                }
-                $article->slug = $slug;
-            }
-
             if ($article->is_published && blank($article->published_at)) {
                 $article->published_at = now();
             }

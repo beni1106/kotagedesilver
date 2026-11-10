@@ -35,7 +35,7 @@
         </header>
 
         @if ($article->cover_url)
-            <img src="{{ $article->coverVariant('md') }}" alt="" class="mb-10 aspect-[16/8] w-full max-w-4xl object-cover" onerror="this.remove()">
+            <img src="{{ $article->coverVariant('md') }}" alt="" class="mb-10 aspect-[16/8] w-full max-w-4xl object-cover" data-hide-on-error>
         @endif
 
         <div class="prose-ks">{!! safe_html($article->body) !!}</div>

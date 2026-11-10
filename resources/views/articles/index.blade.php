@@ -22,7 +22,7 @@
                     <a href="{{ lr('articles.show', ['article' => $article]) }}" class="group card ks-card border border-base-300">
                         <figure class="aspect-[4/3] overflow-hidden bg-base-200">
                             @if ($article->cover_url)
-                                <img src="{{ $article->coverVariant('sm') }}" @if ($srcset = media_srcset($article->cover)) srcset="{{ $srcset }}" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" @endif alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" onerror="this.remove()">
+                                <img src="{{ $article->coverVariant('sm') }}" @if ($srcset = media_srcset($article->cover)) srcset="{{ $srcset }}" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" @endif alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-hide-on-error>
                             @endif
                         </figure>
                         <div class="card-body gap-2">

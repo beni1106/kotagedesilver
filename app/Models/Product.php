@@ -7,13 +7,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Concerns\HasSlug;
 use App\Support\CatalogCache;
 use App\Support\ImageVariants;
-use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    use HasTranslations;
+    use HasSlug, HasTranslations;
 
     /** Pilihan bahan: kunci => label (diterjemahkan lewat lang/en.json). */
     public const MATERIALS = [
@@ -41,22 +41,19 @@ class Product extends Model
         ];
     }
 
+    // Slug dibuat sekali dari nama dan tidak berubah saat nama diedit (lihat HasSlug).
+    protected function slugSource(): string
+    {
+        return 'name';
+    }
+
+    protected function slugFallback(): string
+    {
+        return 'produk';
+    }
+
     protected static function booted(): void
     {
-        // Slug dibuat sekali dari nama dan tidak berubah saat nama diedit,
-        // supaya URL produk yang sudah terindeks Google tetap sama.
-        static::saving(function (Product $product) {
-            if (blank($product->slug)) {
-                $base = Str::slug($product->name) ?: 'produk';
-                $slug = $base;
-                $i = 2;
-                while (static::where('slug', $slug)->where('id', '!=', $product->id ?? 0)->exists()) {
-                    $slug = $base.'-'.$i++;
-                }
-                $product->slug = $slug;
-            }
-        });
-
         // Foto baru: buat versi kecilnya. Data yang dibaca beranda, menu, dan katalog di-cache, jadi dihapus di sini.
         static::saved(function (Product $product) {
             ImageVariants::generateMany((array) $product->images);

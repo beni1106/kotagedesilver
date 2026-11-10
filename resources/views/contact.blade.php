@@ -38,7 +38,7 @@
                     <h2 class="card-title">{{ __('Showroom') }}</h2>
                     <p class="leading-relaxed">{!! nl2br(e(setting('address', ''))) !!}</p>
                     <a class="btn btn-outline btn-secondary mt-2" target="_blank" rel="noopener"
-                       href="https://www.google.com/maps/search/?api=1&query={{ urlencode(str_replace("\n", ', ', (string) setting('address', 'Jl. Mondorakan No. 3, Kotagede, Yogyakarta'))) }}">{{ __('Buka di Google Maps') }}</a>
+                       href="https://www.google.com/maps/search/?api=1&query={{ urlencode(str_replace("\n", ', ', (string) setting('address', config('site.address')))) }}">{{ __('Buka di Google Maps') }}</a>
                 </div>
             </div>
         </div>

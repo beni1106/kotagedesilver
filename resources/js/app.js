@@ -58,3 +58,23 @@ document.addEventListener('keydown', (event) => {
     const open = document.querySelector('[data-mega]:focus-within');
     if (open && document.activeElement instanceof HTMLElement) document.activeElement.blur();
 });
+
+// Foto yang gagal dimuat dibuang agar tidak tampil ikon gambar rusak. Menggantikan atribut onerror inline,
+// sehingga Content-Security-Policy bisa melarang skrip inline sepenuhnya.
+document.addEventListener(
+    'error',
+    (event) => {
+        const img = event.target;
+        if (img instanceof HTMLImageElement && img.hasAttribute('data-hide-on-error')) img.remove();
+    },
+    true,
+);
+// Foto yang sudah gagal sebelum skrip ini berjalan
+document.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) img.remove();
+});
+
+// Dropdown "Urutkan" di katalog: kirim form saat pilihan berubah (pengganti onchange inline).
+document.querySelectorAll('[data-auto-submit]').forEach((field) => {
+    field.addEventListener('change', () => field.form?.submit());
+});

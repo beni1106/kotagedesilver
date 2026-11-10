@@ -87,7 +87,7 @@
                         @if ($term !== '') <input type="hidden" name="q" value="{{ $term }}"> @endif
                         @foreach ($materials as $m) <input type="hidden" name="bahan[]" value="{{ $m }}"> @endforeach
                         <label for="urut" class="text-sm text-base-content/70">{{ __('Urutkan') }}</label>
-                        <select id="urut" name="urut" class="select min-w-48" onchange="this.form.submit()">
+                        <select id="urut" name="urut" class="select min-w-48" data-auto-submit>
                             <option value="" @selected($sort === '')>{{ __('Produk terbaru') }}</option>
                             <option value="nama" @selected($sort === 'nama')>{{ __('Nama A–Z') }}</option>
                             <option value="kode" @selected($sort === 'kode')>{{ __('Kode produk') }}</option>

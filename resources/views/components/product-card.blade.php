@@ -9,13 +9,13 @@
         @if ($first)
             <img src="{{ $first }}" @if ($srcset = $product->imageSrcset(0)) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif alt="" loading="lazy" decoding="async" width="600" height="600"
                  class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                 onerror="this.remove()">
+                 data-hide-on-error>
         @endif
         {{-- Foto kedua (bila ada) muncul halus saat kursor di atas kartu --}}
         @if ($second)
             <img src="{{ $second }}" @if ($srcset = $product->imageSrcset(1)) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif alt="" loading="lazy" decoding="async" width="600" height="600"
                  class="absolute inset-0 size-full object-cover opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100"
-                 onerror="this.remove()">
+                 data-hide-on-error>
         @endif
         @if ($product->is_preorder_any)
             <span class="badge badge-neutral absolute left-2 top-2 z-10 gap-1"><x-ks-icon name="clock" class="size-3" /> {{ __('Pre-Order') }}</span>

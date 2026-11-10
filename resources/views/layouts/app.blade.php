@@ -188,7 +188,7 @@
             </div>
             <div class="border-t border-white/15">
                 <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-6 py-5 text-[13px] text-neutral-content/80">
-                    <span>{{ __('Transfer bank') }}: BCA · BRI · Mandiri &nbsp;|&nbsp; {{ __('Kurir') }}: {{ setting('couriers', 'JNE · TIKI') }}</span>
+                    <span>{{ __('Transfer bank') }}: {{ implode(' · ', bank_names()) }} &nbsp;|&nbsp; {{ __('Kurir') }}: {{ setting('couriers', config('site.couriers')) }}</span>
                     <span>© 2010–{{ date('Y') }} KotagedeSilver.com</span>
                 </div>
             </div>

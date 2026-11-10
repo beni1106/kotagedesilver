@@ -13,11 +13,11 @@
         'email' => setting('email'),
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Jl. Mondorakan No. 3, Kotagede',
-            'addressLocality' => 'Yogyakarta',
+            'streetAddress' => config('site.street_address'),
+            'addressLocality' => config('site.locality'),
             'addressCountry' => 'ID',
         ],
-        'parentOrganization' => ['@type' => 'Organization', 'name' => setting('company', 'UD. LA Silver')],
+        'parentOrganization' => ['@type' => 'Organization', 'name' => setting('company', config('site.company'))],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 
@@ -164,7 +164,7 @@
                 @foreach ([
                     ['01', 'Pilih produk', 'Telusuri katalog dan catat kode produknya.'],
                     ['02', 'Hubungi kami', 'Tanya harga dan ketersediaan lewat WhatsApp atau telepon.'],
-                    ['03', 'Bayar lewat transfer', 'Transfer ke rekening BCA, BRI, atau Mandiri.'],
+                    ['03', 'Bayar lewat transfer', __('Transfer ke rekening :banks.', ['banks' => bank_names_text()])],
                     ['04', 'Kami kirim', 'Barang dikirim dengan nomor resi dan asuransi pengiriman.'],
                 ] as [$no, $title, $text])
                     <li class="flex flex-col gap-3 border-t-2 border-primary pt-4">

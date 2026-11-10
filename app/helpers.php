@@ -79,7 +79,7 @@ if (! function_exists('wa_link')) {
     /** Tautan WhatsApp dengan pesan awal yang sudah terisi. */
     function wa_link(string $message = ''): string
     {
-        $number = preg_replace('/\D+/', '', (string) setting('whatsapp', '6285224542593'));
+        $number = preg_replace('/\D+/', '', (string) setting('whatsapp', config('site.whatsapp')));
 
         return 'https://wa.me/' . $number . ($message !== '' ? '?text=' . rawurlencode($message) : '');
     }
@@ -115,5 +115,41 @@ if (! function_exists('media_srcset')) {
     function media_srcset(?string $path): ?string
     {
         return \App\Support\ImageVariants::srcset($path);
+    }
+}
+
+if (! function_exists('bank_names')) {
+    /**
+     * Nama bank dari pengaturan "Rekening bank" di admin (satu bank per baris, kolom pertama sebelum "|").
+     * Bila kosong, memakai config('site.banks').
+     *
+     * @return list<string>
+     */
+    function bank_names(): array
+    {
+        $names = collect(preg_split('/\R/', (string) setting('banks', '')))
+            ->map(fn ($line) => trim(explode('|', $line)[0]))
+            ->filter()
+            ->values()
+            ->all();
+
+        return $names ?: config('site.banks');
+    }
+}
+
+if (! function_exists('bank_names_text')) {
+    /** "BCA, BRI, atau Mandiri" (id) / "BCA, BRI, or Mandiri" (en); dua bank: "BCA atau BRI". */
+    function bank_names_text(): string
+    {
+        $names = bank_names();
+        $last = array_pop($names);
+
+        if ($names === []) {
+            return (string) $last;
+        }
+
+        $joiner = count($names) > 1 ? ', ' : ' ';
+
+        return implode(', ', $names).$joiner.__('atau').' '.$last;
     }
 }

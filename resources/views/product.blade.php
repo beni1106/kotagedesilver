@@ -132,7 +132,7 @@
                 <ul class="flex flex-col gap-3.5 leading-normal">
                     <li class="flex items-start gap-3"><x-ks-icon name="truck" class="mt-0.5 size-[22px] flex-none text-primary" /><span>{{ __('Pengiriman beransuransi dengan nomor pelacakan.') }}</span></li>
                     <li class="flex items-start gap-3"><x-ks-icon name="gem" class="mt-0.5 size-[22px] flex-none text-primary" /><span>{{ __('Dikerjakan pengrajin kami sendiri di Kotagede.') }}</span></li>
-                    <li class="flex items-start gap-3"><x-ks-icon name="banknotes" class="mt-0.5 size-[22px] flex-none text-primary" /><span>{{ __('Pembayaran lewat transfer BCA, BRI, atau Mandiri.') }}</span></li>
+                    <li class="flex items-start gap-3"><x-ks-icon name="banknotes" class="mt-0.5 size-[22px] flex-none text-primary" /><span>{{ __('Pembayaran lewat transfer :banks.', ['banks' => bank_names_text()]) }}</span></li>
                 </ul>
 
                 {{-- Akordeon --}}

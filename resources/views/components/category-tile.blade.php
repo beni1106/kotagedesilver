@@ -14,7 +14,7 @@
     @if ($cover)
         <img src="{{ $cover }}" @if ($srcset) srcset="{{ $srcset }}" sizes="{{ $large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw' }}" @endif alt="" loading="{{ $large ? 'eager' : 'lazy' }}" decoding="async" width="800" height="800"
              class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-             onerror="this.remove()">
+             data-hide-on-error>
     @endif
     <span class="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-300 group-hover:opacity-90" aria-hidden="true"></span>
     <span class="mt-auto flex w-full items-end justify-between gap-4 p-5 md:p-6">
