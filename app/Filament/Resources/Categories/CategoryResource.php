@@ -47,6 +47,8 @@ class CategoryResource extends Resource
             FileUpload::make('image')
                 ->label('Foto kotak kategori di beranda (opsional)')
                 ->image()
+                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                ->maxSize(10240)
                 ->disk('public')
                 ->directory('kategori')
                 ->visibility('public')

@@ -38,7 +38,7 @@
             <img src="{{ $article->cover_url }}" alt="" class="mb-10 aspect-[16/8] w-full max-w-4xl object-cover" onerror="this.remove()">
         @endif
 
-        <div class="prose-ks">{!! $article->body !!}</div>
+        <div class="prose-ks">{!! safe_html($article->body) !!}</div>
 
         @if ($others->isNotEmpty())
             <section class="mt-20 border-t border-base-300 pt-10">

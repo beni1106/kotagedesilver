@@ -135,6 +135,8 @@ class ProductResource extends Resource
                     FileUpload::make('images')
                         ->label('Foto produk')
                         ->image()
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->maxSize(10240)
                         ->multiple()
                         ->reorderable()
                         ->maxFiles(8)

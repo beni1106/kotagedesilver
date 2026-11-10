@@ -15,7 +15,7 @@
         <h1 class="mb-8 font-display text-4xl font-medium leading-tight md:text-5xl">{{ $page->title }}</h1>
 
         <div class="prose-ks">
-            {!! $page->body !!}
+            {!! safe_html($page->body) !!}
 
             @if ($page->slug === 'pembayaran')
                 @php

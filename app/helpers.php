@@ -93,3 +93,11 @@ if (! function_exists('page_title')) {
         return $title ? $title . ' | ' . $site : $site . ' | ' . __('Manufaktur dan Ritel Kerajinan Perak Kotagede - Yogyakarta');
     }
 }
+
+if (! function_exists('safe_html')) {
+    /** HTML dari editor admin, disaring dengan daftar putih sebelum ditampilkan (lihat App\Support\HtmlSanitizer). */
+    function safe_html(?string $html): string
+    {
+        return \App\Support\HtmlSanitizer::clean($html);
+    }
+}

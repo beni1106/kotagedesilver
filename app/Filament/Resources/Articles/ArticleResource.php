@@ -56,6 +56,8 @@ class ArticleResource extends Resource
                     FileUpload::make('cover')
                         ->label('Foto sampul')
                         ->image()
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->maxSize(10240)
                         ->disk('public')
                         ->directory('artikel')
                         ->visibility('public')
