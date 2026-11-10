@@ -1,5 +1,9 @@
  @props(['category', 'large' => false])
-@php $cover = media_url($category->cover[0] ?? null); @endphp
+@php
+    $coverPath = $category->cover[0] ?? null;
+    $cover = media_variant($coverPath, $large ? 'md' : 'sm');
+    $srcset = media_srcset($coverPath);
+@endphp
 {{-- Kotak koleksi di hero: foto zoom pelan, lapisan gelap menguat, panah terisi saat hover --}}
 <a href="{{ lr('catalog.category', ['category' => $category]) }}"
    @class([
@@ -8,7 +12,7 @@
        'aspect-square md:aspect-auto' => ! $large,
    ])>
     @if ($cover)
-        <img src="{{ $cover }}" alt="" loading="{{ $large ? 'eager' : 'lazy' }}" width="800" height="800"
+        <img src="{{ $cover }}" @if ($srcset) srcset="{{ $srcset }}" sizes="{{ $large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw' }}" @endif alt="" loading="{{ $large ? 'eager' : 'lazy' }}" decoding="async" width="800" height="800"
              class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
              onerror="this.remove()">
     @endif

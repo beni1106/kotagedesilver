@@ -101,3 +101,19 @@ if (! function_exists('safe_html')) {
         return \App\Support\HtmlSanitizer::clean($html);
     }
 }
+
+if (! function_exists('media_variant')) {
+    /** URL foto versi kecil ('sm' 480 px, 'md' 900 px, 'og' 1200 px JPEG); foto asli bila versinya belum dibuat. */
+    function media_variant(?string $path, string $variant = 'sm'): ?string
+    {
+        return \App\Support\ImageVariants::url($path, $variant);
+    }
+}
+
+if (! function_exists('media_srcset')) {
+    /** Atribut srcset untuk foto (480 px dan 900 px); null bila versinya belum lengkap. */
+    function media_srcset(?string $path): ?string
+    {
+        return \App\Support\ImageVariants::srcset($path);
+    }
+}

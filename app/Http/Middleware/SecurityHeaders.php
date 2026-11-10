@@ -59,14 +59,14 @@ class SecurityHeaders
         }
     }
 
-    /** Sumber yang dipakai situs: aset sendiri, Google Fonts, dan foto produk (boleh dari CDN/HTTPS). */
+    /** Sumber yang dipakai situs: aset sendiri (termasuk font) dan foto produk (boleh dari CDN/HTTPS). */
     public static function policy(): string
     {
         return implode('; ', [
             "default-src 'self'",
             "script-src 'self'",
-            "style-src 'self' https://fonts.googleapis.com",
-            "font-src 'self' https://fonts.gstatic.com",
+            "style-src 'self'",
+            "font-src 'self'",
             "img-src 'self' data: https:",
             "connect-src 'self'",
             "object-src 'none'",

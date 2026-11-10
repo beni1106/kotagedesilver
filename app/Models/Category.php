@@ -6,6 +6,8 @@ use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Support\CatalogCache;
+use App\Support\ImageVariants;
 use Illuminate\Support\Str;
 
 class Category extends Model
@@ -34,6 +36,13 @@ class Category extends Model
                 $category->slug = $slug;
             }
         });
+
+        static::saved(function (Category $category) {
+            ImageVariants::generate($category->image);
+            CatalogCache::flush();
+        });
+
+        static::deleted(fn () => CatalogCache::flush());
     }
 
     public function getRouteKeyName(): string

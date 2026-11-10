@@ -1,15 +1,19 @@
 @props(['product'])
-@php($second = $product->image_urls[1] ?? null)
+@php
+    $first = $product->imageVariant(0, 'sm');
+    $second = $product->imageVariant(1, 'sm');
+    $sizes = '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw';
+@endphp
 <article class="group flex flex-col gap-3">
     <a href="{{ lr('product.show', ['product' => $product]) }}" class="relative block aspect-square overflow-hidden bg-base-200" tabindex="-1" aria-hidden="true">
-        @if ($product->main_image)
-            <img src="{{ $product->main_image }}" alt="" loading="lazy" width="600" height="600"
+        @if ($first)
+            <img src="{{ $first }}" @if ($srcset = $product->imageSrcset(0)) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif alt="" loading="lazy" decoding="async" width="600" height="600"
                  class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                  onerror="this.remove()">
         @endif
         {{-- Foto kedua (bila ada) muncul halus saat kursor di atas kartu --}}
         @if ($second)
-            <img src="{{ $second }}" alt="" loading="lazy" width="600" height="600"
+            <img src="{{ $second }}" @if ($srcset = $product->imageSrcset(1)) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif alt="" loading="lazy" decoding="async" width="600" height="600"
                  class="absolute inset-0 size-full object-cover opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100"
                  onerror="this.remove()">
         @endif

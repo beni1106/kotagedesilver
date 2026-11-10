@@ -4,7 +4,7 @@
 @section('description', $article->excerpt)
 @section('og_type', 'article')
 @if ($article->cover_url)
-    @section('og_image', $article->cover_url)
+    @section('og_image', $article->coverVariant('og'))
 @endif
 
 @push('schema')
@@ -35,7 +35,7 @@
         </header>
 
         @if ($article->cover_url)
-            <img src="{{ $article->cover_url }}" alt="" class="mb-10 aspect-[16/8] w-full max-w-4xl object-cover" onerror="this.remove()">
+            <img src="{{ $article->coverVariant('md') }}" alt="" class="mb-10 aspect-[16/8] w-full max-w-4xl object-cover" onerror="this.remove()">
         @endif
 
         <div class="prose-ks">{!! safe_html($article->body) !!}</div>

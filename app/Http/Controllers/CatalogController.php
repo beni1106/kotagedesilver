@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\CatalogCache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ class CatalogController extends Controller
             ->whereNotNull('material')->distinct()->pluck('material');
         $materialOptions = collect(array_keys(Product::MATERIALS))->filter(fn ($key) => $used->contains($key))->values();
 
-        $products = Product::active()
+        $products = Product::active()->forCard()
             ->when($category, fn ($q) => $q->where('category_id', $category->id))
             ->when($materials, fn ($q) => $q->whereIn('material', $materials))
             ->when($term !== '', function ($q) use ($term) {
@@ -36,8 +37,7 @@ class CatalogController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $categories = Category::withCount(['products as products_count' => fn ($q) => $q->where('is_active', true)])
-            ->orderBy('sort_order')->orderBy('name_id')->get();
+        $categories = CatalogCache::categories();
 
         return view('catalog', compact('category', 'categories', 'products', 'term', 'sort', 'materials', 'materialOptions'));
     }

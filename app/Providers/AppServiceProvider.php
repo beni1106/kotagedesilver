@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Models\Category;
+use App\Support\CatalogCache;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -34,9 +34,9 @@ class AppServiceProvider extends ServiceProvider
         // Kategori per kelompok untuk mega menu dan footer di layout publik.
         View::composer('layouts.app', function ($view) {
             try {
-                $menuGroups = Category::orderBy('sort_order')->orderBy('name_id')->get()->groupBy('group');
-            } catch (\Throwable) {
-                // Tabel belum ada (sebelum php artisan migrate): menu kosong.
+                $menuGroups = CatalogCache::categories()->groupBy('group');
+            } catch (\Illuminate\Database\QueryException) {
+                // Tabel belum ada (sebelum php artisan migrate): menu kosong. Error lain sengaja tidak disembunyikan.
                 $menuGroups = collect();
             }
 

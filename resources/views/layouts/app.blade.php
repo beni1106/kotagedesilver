@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600&display=swap">
+    {{-- Font dihosting sendiri (public/fonts), tanpa Google Fonts: lebih cepat dan tidak ada permintaan ke pihak ketiga. --}}
+    <link rel="preload" href="{{ asset('fonts/figtree-latin-wght.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/bodoni-moda-latin-opsz.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/ks-fonts.css') }}">
     <title>@yield('title', page_title())</title>
     <meta name="description" content="@yield('description', __('Kerajinan perak Silver 925 dari Kotagede, Yogyakarta: miniatur, hiasan, tas filigri, dan perhiasan buatan pengrajin kami sendiri.'))">
     <link rel="canonical" href="{{ url()->current() }}">

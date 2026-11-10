@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Support\CatalogCache;
+use App\Support\ImageVariants;
 use Illuminate\Support\Str;
 
 class Product extends Model
@@ -54,6 +56,14 @@ class Product extends Model
                 $product->slug = $slug;
             }
         });
+
+        // Foto baru: buat versi kecilnya. Data yang dibaca beranda, menu, dan katalog di-cache, jadi dihapus di sini.
+        static::saved(function (Product $product) {
+            ImageVariants::generateMany((array) $product->images);
+            CatalogCache::flush();
+        });
+
+        static::deleted(fn () => CatalogCache::flush());
     }
 
     public function getRouteKeyName(): string
@@ -69,6 +79,29 @@ class Product extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /** Hanya kolom yang dipakai kartu produk (tanpa deskripsi panjang dan kolom lain). */
+    public function scopeForCard(Builder $query): Builder
+    {
+        return $query->select(['id', 'category_id', 'code', 'name', 'slug', 'price', 'variants', 'images', 'is_preorder']);
+    }
+
+    /** Path foto tanpa entri kosong; urutannya sama dengan image_urls. */
+    private function imagePaths(): array
+    {
+        return array_values(array_filter((array) $this->images, fn ($path) => filled($path)));
+    }
+
+    /** URL versi kecil foto ke-$index ('sm', 'md', 'og'); null bila produk tidak punya foto itu. */
+    public function imageVariant(int $index, string $variant = 'sm'): ?string
+    {
+        return media_variant($this->imagePaths()[$index] ?? null, $variant);
+    }
+
+    public function imageSrcset(int $index = 0): ?string
+    {
+        return media_srcset($this->imagePaths()[$index] ?? null);
     }
 
     /** Semua URL foto, sesuai urutan yang diatur di admin. */

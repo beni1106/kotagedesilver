@@ -6,6 +6,7 @@ use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\ImageVariants;
 use Illuminate\Support\Str;
 
 class Article extends Model
@@ -39,6 +40,8 @@ class Article extends Model
                 $article->published_at = now();
             }
         });
+
+        static::saved(fn (Article $article) => ImageVariants::generate($article->cover));
     }
 
     public function getRouteKeyName(): string
@@ -65,6 +68,12 @@ class Article extends Model
     protected function coverUrl(): Attribute
     {
         return Attribute::get(fn () => media_url($this->cover));
+    }
+
+    /** URL versi kecil sampul artikel ('sm', 'md', 'og'). */
+    public function coverVariant(string $variant = 'md'): ?string
+    {
+        return media_variant($this->cover, $variant);
     }
 
     protected function excerpt(): Attribute

@@ -18,7 +18,7 @@
 @section('description', $metaDescription)
 @section('og_type', 'product')
 @if ($images)
-    @section('og_image', $images[0])
+    @section('og_image', $product->imageVariant(0, 'og'))
 @endif
 
 @push('schema')
@@ -66,16 +66,16 @@
             <div data-gallery class="flex min-w-72 flex-1 basis-[30rem] flex-col gap-4">
                 <div class="aspect-square w-full overflow-hidden bg-base-200">
                     @if ($images)
-                        <img data-gallery-main src="{{ $images[0] }}" alt="{{ $product->name }}" width="900" height="900" class="size-full object-cover">
+                        <img data-gallery-main src="{{ $product->imageVariant(0, 'md') }}" alt="{{ $product->name }}" width="900" height="900" class="size-full object-cover">
                     @endif
                 </div>
                 @if (count($images) > 1)
                     <div class="grid grid-cols-4 gap-3">
                         @foreach ($images as $i => $image)
-                            <button type="button" data-gallery-thumb data-src="{{ $image }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"
+                            <button type="button" data-gallery-thumb data-src="{{ $product->imageVariant($i, 'md') }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"
                                     aria-label="{{ __('Foto') }} {{ $i + 1 }}"
                                     class="aspect-square overflow-hidden border-2 border-transparent bg-base-200 aria-[current=true]:border-primary">
-                                <img src="{{ $image }}" alt="" loading="lazy" class="size-full object-cover">
+                                <img src="{{ $product->imageVariant($i, 'sm') }}" alt="" loading="lazy" decoding="async" class="size-full object-cover">
                             </button>
                         @endforeach
                     </div>

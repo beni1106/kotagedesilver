@@ -12,7 +12,7 @@ class ProductController extends Controller
 
         $product->load('category');
 
-        $related = Product::active()
+        $related = Product::active()->forCard()
             ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->orderBy('sort_order')->orderByDesc('id')
