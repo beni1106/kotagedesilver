@@ -1,58 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kotagede Silver
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Situs katalog kerajinan perak Kotagede (Yogyakarta). Pemesanan lewat WhatsApp, tanpa keranjang dan tanpa akun pengunjung.
+Dua bahasa: Indonesia (tanpa awalan) dan Inggris (`/en`). Panel admin di `/admin`.
 
-## About Laravel
+**Teknologi:** Laravel 13, Filament 4 (admin), Tailwind + daisyUI lewat Vite, PHP 8.3+. Produksi: cPanel + MySQL.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Dokumentasi
+| Dokumen | Isi |
+|---|---|
+| [docs/FITUR.md](docs/FITUR.md) | Apa yang dilakukan situs: halaman pengunjung, aturan harga dan PO, SEO, menu admin |
+| [docs/TEKNOLOGI.md](docs/TEKNOLOGI.md) | Tech stack, alasan pilihan, konfigurasi dan variabel `.env` |
+| [docs/KODE.md](docs/KODE.md) | Cara kerja kode: alur permintaan, dua bahasa, model, keamanan, kecepatan, test |
+| [docs/DATABASE.md](docs/DATABASE.md) | Tabel, kolom, format JSON, data awal, foto |
+| [docs/ALUR-KERJA.md](docs/ALUR-KERJA.md) | Alur Git dan Pull Request, aturan, resep (tambah halaman/kolom/menu), perintah, pemecahan masalah |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Urutan baca yang disarankan untuk orang baru: README ini, lalu `FITUR`, `KODE`, `ALUR-KERJA`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Prasyarat
+- PHP 8.3 atau lebih baru dengan ekstensi `gd` (dukungan WebP), `intl`, `mbstring`, `xml`, `curl`, `zip`, `sqlite3`
+  (untuk test dan database lokal), dan `pdo_mysql` bila memakai MySQL
+- Composer 2, Node.js 20+ dengan npm, dan Git
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+Debian/Ubuntu:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+sudo apt install php-cli php-gd php-intl php-mbstring php-xml php-curl php-zip php-sqlite3 php-mysql unzip git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Menjalankan di komputer sendiri
+```bash
+git clone <alamat-repo> kotagedesilver-app
+cd kotagedesilver-app
 
-## Contributing
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Edit `.env`:
+- `ADMIN_EMAILS=email-anda@gmail.com`, email yang boleh masuk `/admin`. Kosong berarti tidak ada yang bisa masuk.
+- Database: bawaannya SQLite (tidak perlu pasang apa pun). Untuk MySQL, ubah `DB_CONNECTION=mysql` dan isi `DB_DATABASE`,
+  `DB_USERNAME`, `DB_PASSWORD`.
 
-## Code of Conduct
+Lalu:
+```bash
+touch database/database.sqlite          # hanya bila memakai SQLite
+php artisan migrate --seed              # tabel + data awal (kategori, 83 produk, halaman, FAQ), tanpa foto
+php artisan make:filament-user          # akun admin; emailnya harus sama dengan ADMIN_EMAILS
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
+Buka http://127.0.0.1:8000 (situs) dan http://127.0.0.1:8000/admin (admin). Buka situs lewat alamat yang sama
+dengan `APP_URL` di `.env` (mis. jangan campur `localhost` dan `127.0.0.1`).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Selama mengerjakan tampilan, `npm run dev` menggantikan `npm run build`. Setelah mengubah `resources/js` atau
+`resources/css`, jalankan `npm run build` sebelum mencoba tanpa `npm run dev`.
 
-## Security Vulnerabilities
+## Foto produk (opsional)
+Foto tidak ikut Git (ukurannya besar dan itu data toko). Tanpa foto, kartu produk tampil kosong tetapi semuanya tetap
+berfungsi. Bila Anda diberi arsip foto (`kotagedesilver-foto.tar.gz`):
+```bash
+tar xzf kotagedesilver-foto.tar.gz -C storage/app/public
+php artisan images:optimize     # membuat versi kecil (480 px, 900 px, og) bila belum ada
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Test
+```bash
+php artisan test
+```
+Semua harus lulus sebelum mengirim perubahan. Test memakai SQLite di memori, jadi tidak menyentuh data lokal Anda.
 
-## License
+## Aturan penting proyek ini
+- **Jangan pernah commit** `.env`, foto produk, atau dump database. Tiap orang punya `.env` dan `APP_KEY` sendiri.
+- **Slug produk, kategori, dan artikel tidak boleh berubah** setelah dibuat (`app/Models/Concerns/HasSlug.php`).
+  Itu alamat yang sudah terindeks Google. Redirect 301 dari situs lama (`LegacyRedirectController`) juga jangan diubah.
+- **Halaman publik tidak memakai session** (grup middleware `public`, `routes/public.php`). Jangan menambah `@csrf`,
+  `session()`, `old()`, atau `$errors` di halaman publik tanpa berdiskusi dulu. Hanya `/admin` dan login Google yang memakai session.
+- **HTML dari editor admin disaring** saat ditampilkan (`safe_html()` / `App\Support\HtmlSanitizer`). Jangan memakai `{!! !!}`
+  untuk data dari database tanpa itu.
+- **Tidak ada skrip atau atribut event inline** (`onclick`, `onerror`, ...). Taruh perilakunya di `resources/js/app.js` dengan atribut
+  `data-*`. Ada test yang menjaga ini (`NoInlineScriptsTest`).
+- **Foto** ditampilkan lewat `media_variant($path, 'sm'|'md'|'og')`, bukan URL foto asli, kecuali untuk data terstruktur Google.
+- **Cache** daftar kategori dihapus otomatis saat produk atau kategori disimpan lewat model. Perubahan lewat query mentah
+  atau phpMyAdmin butuh `php artisan cache:clear`. Yang disimpan di cache hanya array biasa, bukan objek (Laravel 13
+  tidak bisa membaca objek dari cache).
+- Teks Indonesia adalah kunci terjemahan; versi Inggris ada di `lang/en.json`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Alur kerja
+1. `git checkout -b nama-perubahan`
+2. Kerjakan, jalankan `php artisan test`
+3. `git push -u origin nama-perubahan`, lalu buka Pull Request di GitHub. Jangan push langsung ke `main`.
+
+## Struktur singkat
+| Lokasi | Isi |
+|---|---|
+| `routes/public.php` | Rute halaman publik (dua bahasa) tanpa session |
+| `routes/web.php` | Login Google admin |
+| `app/Filament/Resources` | Panel admin (produk, kategori, artikel, dst.) |
+| `app/Support` | `HtmlSanitizer`, `ImageVariants`, `CatalogCache` |
+| `app/Http/Middleware` | `SetLocale`, `SecurityHeaders` |
+| `config/site.php` | Nilai bawaan situs; yang sehari-hari diubah lewat admin > Pengaturan Situs |
+
+## Produksi
+`.env.production.example` berisi contoh konfigurasi (cPanel, HTTPS, `APP_DEBUG=false`). Deploy belum dilakukan.
+`ADMIN_EMAILS` di server hanya boleh berisi email milik pemilik toko.

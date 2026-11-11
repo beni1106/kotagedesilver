@@ -138,7 +138,13 @@
 
     {{-- Tentang kami + rekor MURI --}}
     <section class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-20 gap-y-12 px-6 py-24">
-        <div class="aspect-[5/4] min-w-72 flex-1 basis-[28rem] bg-base-200"></div>
+        <div class="aspect-[5/4] min-w-72 flex-1 basis-[28rem] bg-base-200">
+            <img src="{{ asset('gambar/TuguMonumen.jpg') }}"
+         alt="{{ __('Tugu Monumen Kotagede') }}"
+         class="size-full object-cover"
+         loading="lazy">
+
+        </div>
         <div class="flex min-w-72 flex-1 basis-[28rem] flex-col gap-5">
             <span class="text-xs uppercase tracking-[0.2em] text-base-content/70">{{ __('Tentang kami') }}</span>
             <h2 class="font-display text-3xl font-medium leading-tight md:text-4xl">{{ __('Dari Kotagede, kota perak Yogyakarta') }}</h2>
