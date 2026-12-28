@@ -132,6 +132,16 @@ class CatalogSeeder extends Seeder
             ['facebook', 'Alamat Facebook', 'https://www.facebook.com/pages/Kotagede-Silver/350925210947', null],
             ['couriers', 'Kurir pengiriman (tampil di footer)', 'JNE · TIKI · Kargo udara', 'JNE · TIKI · Air cargo'],
             [
+                'shipping_services',
+                'Paket layanan JNE (satu per baris: Nama | Kepanjangan | Estimasi | Keterangan | standar bila paket andalan)',
+                "OKE | Ongkos Kirim Ekonomis | 3-5 hari kota besar, ±7 hari luar kota | Murah dan cocok untuk kabupaten atau bila lama pengiriman tidak jadi masalah. |\n"
+                . "Reguler | Layanan ekspres | Jabodetabek 1-2 hari | Untuk pesanan yang ingin sampai dalam waktu tidak terlalu lama. Paket standar yang kami gunakan. | standar\n"
+                . "YES | Yakin Esok Sampai | Maksimal 48 jam | Layanan semi premium dengan garansi uang kembali dari JNE dan notifikasi SMS saat paket diterima. |",
+                "OKE | Economy shipping | 3-5 days major cities, ~7 days elsewhere | Affordable, suited to regencies or when delivery time is not a concern. |\n"
+                . "Regular | Express service | Greater Jakarta 1-2 days | For orders that should arrive within a short time. The standard package we use. | standar\n"
+                . "YES | Next-day arrival | Within 48 hours | Semi-premium service with a money-back guarantee from JNE and an SMS notification on delivery. |",
+            ],
+            [
                 'banks',
                 'Rekening bank (satu bank per baris: Bank | Atas nama | Nomor rekening | Cabang)',
                 "BCA | CAHYONO | 4451048109 | KCP Katamso, Yogyakarta\nBRI | CAHYONO | 0331-01-06400-3506 | -\nMandiri | CAHYONO | 1090011927704 | -",
@@ -185,14 +195,14 @@ class CatalogSeeder extends Seeder
             ],
             'pengiriman' => [
                 'Pengiriman', 'Shipping',
-                '<p>Pesanan dikirim lewat JNE, TIKI, atau kargo udara, ke seluruh Indonesia dan ke luar negeri.</p>'
-                . '<ul><li>Setiap pesanan mendapat <strong>nomor pelacakan (resi)</strong>.</li>'
-                . '<li>Barang <strong>diasuransikan</strong> untuk menghindari kerusakan dan kehilangan.</li></ul>'
-                . '<p>Lihat <a href="/kiriman-terakhir">daftar kiriman terakhir</a> kami.</p>',
-                '<p>Orders are shipped via JNE, TIKI, or air cargo, across Indonesia and overseas.</p>'
-                . '<ul><li>Every order receives a <strong>tracking number</strong>.</li>'
-                . '<li>Goods are <strong>insured</strong> against damage and loss.</li></ul>'
-                . '<p>See our <a href="/en/kiriman-terakhir">latest shipments</a>.</p>',
+                '<p>Kami menggunakan jasa ekspedisi JNE. Tarif JNE cukup murah untuk kota-kota besar, namun untuk kabupaten atau pedalaman bisa cukup mahal. JNE juga memiliki aturan perhitungan volumetrik yang cukup ketat.</p>'
+                . '<h2>Bobot volumetrik</h2>'
+                . '<p>Bobot volumetrik pengiriman adalah perhitungan yang mencerminkan kepadatan paket. Barang yang kurang padat umumnya menempati volume ruang lebih besar dibandingkan bobot sebenarnya. Bobot volumetrik (dimensional) dihitung dan dibandingkan dengan bobot pengiriman sebenarnya untuk menentukan mana yang lebih besar; bobot yang lebih besar dipakai untuk menghitung biaya pengiriman.</p>'
+                . '<p>Mengingat sebagian besar produk kami cukup ringan, pengiriman dengan JNE bisa cukup mahal bila pesanan cukup banyak atau berukuran besar.</p>',
+                '<p>We ship with JNE. JNE rates are quite affordable for major cities, but can be higher for regencies and remote areas. JNE also applies fairly strict volumetric weight rules.</p>'
+                . '<h2>Volumetric weight</h2>'
+                . '<p>Volumetric weight reflects how dense a parcel is. Less dense goods usually take up more space than their real weight suggests. The volumetric (dimensional) weight is compared with the actual weight, and the greater of the two is used to calculate the shipping cost.</p>'
+                . '<p>Since most of our products are fairly light, shipping with JNE can become costly for large orders or bulky items.</p>',
             ],
             'perizinan' => [
                 'Perizinan Resmi', 'Official Licences',

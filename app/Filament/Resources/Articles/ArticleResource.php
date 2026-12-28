@@ -30,9 +30,9 @@ class ArticleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-newspaper';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten';
+    protected static string|UnitEnum|null $navigationGroup = 'Isi situs';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $modelLabel = 'Artikel';
 
@@ -46,10 +46,9 @@ class ArticleResource extends Resource
             Section::make('Artikel')
                 ->columnSpanFull()
                 ->schema([
-                    TextInput::make('title_id')->label('Judul (Indonesia)')->required()->maxLength(255),
-                    TextInput::make('title_en')->label('Judul (Inggris, opsional)')->maxLength(255),
+                    TextInput::make('title_id')->label('Judul')->required()->maxLength(255),
                     TextInput::make('slug')
-                        ->label('Alamat artikel (slug)')
+                        ->label('Alamat di browser (boleh dikosongkan)')
                         ->maxLength(255)
                         ->unique(ignoreRecord: true)
                         ->helperText('Kosongkan agar dibuat otomatis dari judul.'),
@@ -64,9 +63,15 @@ class ArticleResource extends Resource
                         ->imageResizeMode('cover')
                         ->imageResizeTargetWidth('1600')
                         ->imageResizeTargetHeight('900'),
-                    RichEditor::make('body_id')->label('Isi (Indonesia)')->required(),
-                    RichEditor::make('body_en')->label('Isi (Inggris, opsional)')
-                        ->helperText('Bila kosong, pengunjung versi Inggris melihat isi bahasa Indonesia.'),
+                    RichEditor::make('body_id')->label('Isi artikel')->required(),
+                ]),
+            Section::make('Versi bahasa Inggris (boleh dikosongkan)')
+                ->description('Bila kosong, pengunjung versi Inggris melihat teks Indonesia.')
+                ->collapsed()
+                ->columnSpanFull()
+                ->schema([
+                    TextInput::make('title_en')->label('Judul')->maxLength(255),
+                    RichEditor::make('body_en')->label('Isi artikel'),
                 ]),
             Section::make('Penerbitan')
                 ->columns(2)

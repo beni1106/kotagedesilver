@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageShipments extends ManageRecords
 {
+    protected static ?string $title = 'Kiriman terakhir';
+
     protected static string $resource = ShipmentResource::class;
 
     protected function getHeaderActions(): array

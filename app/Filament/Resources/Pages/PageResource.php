@@ -22,13 +22,15 @@ class PageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten';
+    protected static string|UnitEnum|null $navigationGroup = 'Isi situs';
 
     protected static ?int $navigationSort = 2;
 
     protected static ?string $modelLabel = 'Halaman';
 
-    protected static ?string $pluralModelLabel = 'Halaman informasi';
+    protected static ?string $pluralModelLabel = 'Halaman situs';
+
+    protected static ?string $navigationLabel = 'Halaman situs';
 
     protected static ?string $recordTitleAttribute = 'title_id';
 
@@ -38,6 +40,37 @@ class PageResource extends Resource
         return false;
     }
 
+    /** Petunjuk di atas kolom isi untuk halaman yang tampilannya bergantung pada susunan isinya. */
+    private static function bodyHint(?Page $page): ?string
+    {
+        return match ($page?->slug) {
+            'cara-belanja' => 'Tulis kalimat pembuka, lalu langkah-langkahnya sebagai DAFTAR BERNOMOR (tombol 1. 2. 3. di atas), lalu kalimat penutup. Setiap nomor menjadi satu layar onboarding.',
+            'pengiriman' => 'Paragraf pertama menjadi pembuka halaman. Mulai dari judul bagian (Heading) pertama, isinya tampil sebagai penjelasan bobot volumetrik. Paket layanan JNE diubah di menu Kontak dan info toko.',
+            default => null,
+        };
+    }
+
+    /** Cara Belanja wajib berisi daftar bernomor; tanpa itu onboarding diam-diam berubah menjadi halaman teks biasa. */
+    private static function bodyRules(?Page $page): array
+    {
+        if ($page?->slug !== 'cara-belanja') {
+            return [];
+        }
+
+        return [
+            // Editor kaya teks menyimpan isi sebagai HTML (<ol>) atau sebagai struktur JSON (orderedList), tergantung tahap.
+            // Kolom yang benar-benar kosong (mis. versi Inggris yang tidak diisi) tidak diperiksa.
+            function (string $attribute, mixed $value, \Closure $fail): void {
+                $flat = is_array($value) ? (string) json_encode($value) : (string) $value;
+                $hasText = is_array($value) ? str_contains($flat, '"text"') : trim(strip_tags($flat)) !== '';
+
+                if ($hasText && ! preg_match('/<ol|orderedList/', $flat)) {
+                    $fail('Halaman Cara Belanja harus berisi daftar bernomor (tombol 1. 2. 3.). Tanpa itu, tampilan langkah demi langkah tidak muncul.');
+                }
+            },
+        ];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -45,14 +78,25 @@ class PageResource extends Resource
                 ->columnSpanFull()
                 ->schema([
                     TextInput::make('slug')
-                        ->label('Alamat halaman')
+                        ->label('Alamat di browser')
+                        ->prefix('/')
                         ->disabled()
                         ->dehydrated(false),
-                    TextInput::make('title_id')->label('Judul (Indonesia)')->required()->maxLength(255),
-                    TextInput::make('title_en')->label('Judul (Inggris)')->maxLength(255),
-                    RichEditor::make('body_id')->label('Isi (Indonesia)'),
-                    RichEditor::make('body_en')->label('Isi (Inggris)')
-                        ->helperText('Bila kosong, pengunjung versi Inggris melihat isi bahasa Indonesia.'),
+                    TextInput::make('title_id')->label('Judul halaman')->required()->maxLength(255),
+                    RichEditor::make('body_id')
+                        ->label('Isi halaman')
+                        ->helperText(fn (?Page $record): ?string => self::bodyHint($record))
+                        ->rules(fn (?Page $record): array => self::bodyRules($record)),
+                ]),
+            Section::make('Versi bahasa Inggris (boleh dikosongkan)')
+                ->description('Bila kosong, pengunjung versi Inggris melihat teks Indonesia.')
+                ->collapsed()
+                ->columnSpanFull()
+                ->schema([
+                    TextInput::make('title_en')->label('Judul halaman')->maxLength(255),
+                    RichEditor::make('body_en')
+                        ->label('Isi halaman')
+                        ->rules(fn (?Page $record): array => self::bodyRules($record)),
                 ]),
         ]);
     }

@@ -12,12 +12,12 @@ class SelfHostedFontsTest extends TestCase
     public function test_font_files_and_stylesheet_exist(): void
     {
         $this->assertFileExists(public_path('fonts/figtree-latin-wght.woff2'));
-        $this->assertFileExists(public_path('fonts/bodoni-moda-latin-opsz.woff2'));
+        $this->assertFileExists(public_path('fonts/cormorant-garamond-latin-wght.woff2'));
         $this->assertFileExists(public_path('css/ks-fonts.css'));
 
         $css = file_get_contents(public_path('css/ks-fonts.css'));
         $this->assertStringContainsString('font-family: "Figtree"', $css);
-        $this->assertStringContainsString('font-family: "Bodoni Moda"', $css);
+        $this->assertStringContainsString('font-family: "Cormorant Garamond"', $css);
         $this->assertStringContainsString('font-display: swap', $css);
     }
 

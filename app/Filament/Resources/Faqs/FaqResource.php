@@ -10,6 +10,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -21,9 +22,9 @@ class FaqResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-question-mark-circle';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten';
+    protected static string|UnitEnum|null $navigationGroup = 'Isi situs';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $modelLabel = 'Pertanyaan';
 
@@ -34,11 +35,13 @@ class FaqResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('question_id')->label('Pertanyaan (Indonesia)')->required()->maxLength(255),
-            TextInput::make('question_en')->label('Pertanyaan (Inggris)')->maxLength(255),
-            Textarea::make('answer_id')->label('Jawaban (Indonesia)')->required()->rows(5),
-            Textarea::make('answer_en')->label('Jawaban (Inggris)')->rows(5),
-            TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
+            TextInput::make('question_id')->label('Pertanyaan')->required()->maxLength(255),
+            Textarea::make('answer_id')->label('Jawaban')->required()->rows(5),
+            TextInput::make('sort_order')->label('Urutan')->numeric()->default(0)->helperText('Angka kecil tampil lebih awal.'),
+            Section::make('Versi bahasa Inggris (boleh dikosongkan)')->collapsed()->schema([
+                TextInput::make('question_en')->label('Pertanyaan'),
+                Textarea::make('answer_en')->label('Jawaban')->rows(5),
+            ]),
         ]);
     }
 

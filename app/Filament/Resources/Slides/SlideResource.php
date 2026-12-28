@@ -24,13 +24,15 @@ class SlideResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-photo';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Beranda';
+    protected static string|UnitEnum|null $navigationGroup = 'Isi situs';
 
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $modelLabel = 'Teks hero beranda';
+    protected static ?string $modelLabel = 'Teks utama beranda';
 
-    protected static ?string $pluralModelLabel = 'Teks hero beranda';
+    protected static ?string $pluralModelLabel = 'Teks utama beranda';
+
+    protected static ?string $navigationLabel = 'Teks utama beranda';
 
     protected static ?string $recordTitleAttribute = 'title_id';
 
@@ -42,12 +44,9 @@ class SlideResource extends Resource
                 ->columns(2)
                 ->columnSpanFull()
                 ->schema([
-                    TextInput::make('title_id')->label('Judul (Indonesia)')->required()->maxLength(255),
-                    TextInput::make('title_en')->label('Judul (Inggris)')->maxLength(255),
-                    Textarea::make('text_id')->label('Teks (Indonesia)')->rows(3),
-                    Textarea::make('text_en')->label('Teks (Inggris)')->rows(3),
-                    TextInput::make('button_label_id')->label('Tulisan tombol (Indonesia)')->maxLength(100),
-                    TextInput::make('button_label_en')->label('Tulisan tombol (Inggris)')->maxLength(100),
+                    TextInput::make('title_id')->label('Judul besar')->required()->maxLength(255),
+                    TextInput::make('button_label_id')->label('Tulisan tombol')->maxLength(100),
+                    Textarea::make('text_id')->label('Teks di bawah judul')->rows(3)->columnSpanFull(),
                     TextInput::make('button_url')
                         ->label('Tautan tombol')
                         ->maxLength(500)
@@ -55,6 +54,15 @@ class SlideResource extends Resource
                         ->columnSpanFull(),
                     TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                     Toggle::make('is_active')->label('Tampilkan')->default(true),
+                ]),
+            Section::make('Versi bahasa Inggris (boleh dikosongkan)')
+                ->collapsed()
+                ->columns(2)
+                ->columnSpanFull()
+                ->schema([
+                    TextInput::make('title_en')->label('Judul besar')->maxLength(255),
+                    TextInput::make('button_label_en')->label('Tulisan tombol')->maxLength(100),
+                    Textarea::make('text_en')->label('Teks di bawah judul')->rows(3)->columnSpanFull(),
                 ]),
         ]);
     }
