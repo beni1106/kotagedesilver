@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Models\Shipment;
 
 class PageController extends Controller
 {
@@ -13,6 +14,11 @@ class PageController extends Controller
     {
         $page = Page::query()->where('slug', $slug)->firstOrFail();
 
-        return view('page', ['page' => $page]);
+        // Pengiriman menampilkan tiga kiriman terakhir (tanpa nama pembeli) sebagai bukti; halaman lain tidak butuh query ini.
+        $latest = $slug === 'pengiriman'
+            ? Shipment::query()->where('is_public', true)->orderByDesc('shipped_on')->orderByDesc('id')->limit(3)->get()
+            : collect();
+
+        return view('page', ['page' => $page, 'latestShipments' => $latest]);
     }
 }

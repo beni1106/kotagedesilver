@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageSlides extends ManageRecords
 {
+    protected static ?string $title = 'Teks utama beranda';
+
     protected static string $resource = SlideResource::class;
 
     protected function getHeaderActions(): array

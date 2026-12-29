@@ -6,7 +6,9 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
+use App\Filament\Pages\Dashboard;
+use App\Filament\Pages\EditProfile;
+use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -42,8 +44,20 @@ class AdminPanelProvider extends PanelProvider
                     : '',
             )
             ->brandName('Kotagede Silver')
+            ->profile(EditProfile::class, isSimple: false)
+            ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups([
+                NavigationGroup::make('Toko'),
+                NavigationGroup::make('Isi situs'),
+                NavigationGroup::make('Pengaturan'),
+            ])
+            // Tombol besar "Lihat situs" selalu ada di bilah atas, di samping menu pengguna.
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn (): string => '<a href="'.e(url('/')).'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;margin-right:.5rem;border:1px solid var(--primary-600);border-radius:.5rem;color:var(--primary-600);font-weight:600;font-size:.875rem;text-decoration:none">Lihat situs ↗</a>',
+            )
             ->colors([
-                'primary' => Color::Indigo,
+                'primary' => Color::generatePalette('#b8892e'), // emas, senada dengan situs
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->pages([

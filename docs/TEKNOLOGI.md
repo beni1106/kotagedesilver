@@ -12,7 +12,7 @@
 | JavaScript | Vanilla JS, satu file kecil | `resources/js/app.js`; tanpa framework JS |
 | Database | MySQL (produksi), SQLite (test dan opsional lokal) | Kode netral terhadap keduanya |
 | Gambar | PHP GD dengan WebP | Pembuatan versi kecil foto |
-| Font | Figtree dan Bodoni Moda, dihosting sendiri | `public/fonts`, `public/css/ks-fonts.css` (lisensi OFL) |
+| Font | Figtree dan Cormorant Garamond, dihosting sendiri | `public/fonts`, `public/css/ks-fonts.css` (lisensi OFL) |
 | Test | PHPUnit 12 | `php artisan test` |
 | Gaya kode | Laravel Pint | Belum dijalankan massal; lihat `ALUR-KERJA.md` |
 | Hosting target | cPanel (shared hosting) | Belum di-deploy |

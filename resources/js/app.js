@@ -1,5 +1,8 @@
+import { initAccordions, initCopyButtons, initMotion, initOnboarding, prefersReducedMotion, resumeMotion } from './motion';
+import { initPreloader } from './preloader';
+
 /*
- * JavaScript ringan tanpa framework. Menu mobile memakai drawer daisyUI (tanpa JS).
+ * JavaScript situs. Menu mobile memakai drawer daisyUI (tanpa JS).
  * Atribut data-* di bawah dipasang oleh view Blade.
  */
 
@@ -78,3 +81,13 @@ document.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
 document.querySelectorAll('[data-auto-submit]').forEach((field) => {
     field.addEventListener('change', () => field.form?.submit());
 });
+
+// Gerak halaman: smooth scroll (Lenis) dan animasi per section (GSAP ScrollTrigger), lihat resources/js/motion.js.
+// Kereta di hero beranda kini dikendalikan scroll (scrub) di sana, bukan lagi transisi CSS sekali jalan.
+// Dengan prefers-reduced-motion semuanya mati: scroll bawaan browser, isi langsung tampil, kereta diam.
+initMotion();
+// Layar loading beranda: menahan scroll dan animasi hero sampai aset penting siap, lalu membuka (lihat resources/js/preloader.js)
+initPreloader({ onOpen: resumeMotion });
+initAccordions({ animate: !prefersReducedMotion() });
+initCopyButtons();
+initOnboarding({ animate: !prefersReducedMotion() });

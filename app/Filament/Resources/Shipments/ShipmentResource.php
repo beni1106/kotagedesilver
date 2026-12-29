@@ -23,13 +23,15 @@ class ShipmentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-truck';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten';
+    protected static string|UnitEnum|null $navigationGroup = 'Toko';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $modelLabel = 'Kiriman';
 
     protected static ?string $pluralModelLabel = 'Kiriman terakhir';
+
+    protected static ?string $navigationLabel = 'Kiriman terakhir';
 
     protected static ?string $recordTitleAttribute = 'product_name';
 

@@ -11,6 +11,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -22,7 +23,7 @@ class CategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Katalog';
+    protected static string|UnitEnum|null $navigationGroup = 'Toko';
 
     protected static ?int $navigationSort = 2;
 
@@ -35,8 +36,7 @@ class CategoryResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name_id')->label('Nama (Indonesia)')->required()->maxLength(255),
-            TextInput::make('name_en')->label('Nama (Inggris)')->maxLength(255),
+            TextInput::make('name_id')->label('Nama kategori')->required()->maxLength(255),
             Select::make('group')
                 ->label('Kelompok menu')
                 ->options(Category::GROUPS)
@@ -56,6 +56,9 @@ class CategoryResource extends Resource
                 ->imageResizeTargetWidth('800')
                 ->imageResizeTargetHeight('800')
                 ->helperText('Bila kosong, dipakai foto produk pertama di kategori ini.'),
+            Section::make('Versi bahasa Inggris (boleh dikosongkan)')->collapsed()->schema([
+                TextInput::make('name_en')->label('Nama kategori')->maxLength(255),
+            ]),
         ]);
     }
 
